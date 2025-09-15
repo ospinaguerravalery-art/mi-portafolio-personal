@@ -1,0 +1,156 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: linear-gradient(135deg, #fff8f0, #fdf6ec, #f4e6d2);
+  background-attachment: fixed;
+  color: #222;
+  padding: 40px;
+}
+
+.card {
+  display: flex;
+  max-width: 1100px;
+  margin: auto;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+.left, .right {
+  padding: 40px;
+}
+
+.left {
+  width: 35%;
+  background-color: #faf8f6;
+  border-right: 1px solid #eee;
+}
+
+.right {
+  width: 65%;
+}
+
+.photo {
+  width: 100%;
+  border-radius: 8px;
+  margin-bottom: 30px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+h1 {
+  font-size: 32px;
+  font-weight: 700;
+  margin-bottom: 5px;
+  color: #333;
+}
+
+h3 {
+  font-weight: 300;
+  color: #777;
+  margin-bottom: 30px;
+}
+
+.section {
+  margin-bottom: 30px;
+}
+
+.section h2 {
+  font-size: 18px;
+  color: #c89b5c;
+  margin-bottom: 10px;
+  border-bottom: 1px solid #ddd;
+  padding-bottom: 4px;
+}
+
+.section p {
+  font-size: 14px;
+  line-height: 1.6;
+  margin-bottom: 10px;
+}
+
+.section ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+.section ul li {
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+
+.skills li {
+  font-weight: 500;
+  color: #444;
+}
+.btn-volver {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 10px 20px;
+  background-color: #c89b5c;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 500;
+  border-radius: 6px;
+  transition: background-color 0.3s ease;
+}
+
+.btn-volver:hover {
+  background-color: #a6783d;
+}
+
+.volver-section {
+  text-align: center;
+}
+@media screen and (max-width: 767px) {
+  body {
+    padding: 20px;
+  }
+
+  .card {
+    flex-direction: column;
+    width: 100%;
+    margin: 0 auto;
+  }
+
+  .left, .right {
+    width: 100%;
+    padding: 20px;
+  }
+
+  .photo {
+    width: 100%;
+    height: auto;
+    margin-bottom: 20px;
+  }
+
+  h1 {
+    font-size: 24px;
+    text-align: center;
+  }
+
+  h3 {
+    font-size: 16px;
+    text-align: center;
+    margin-bottom: 20px;
+  }
+
+  .section h2 {
+    font-size: 16px;
+  }
+
+  .section p,
+  .section ul li {
+    font-size: 13px;
+  }
+
+  .btn-volver {
+    padding: 10px 16px;
+    font-size: 14px;
+  }
+}

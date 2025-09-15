@@ -1,0 +1,153 @@
+/* Estilos generales del body:
+   Fondo negro, texto blanco, fuente principal Arial,
+   sin margen por defecto y con un padding interno */
+body {
+  background-color: #000;
+  color: #fff;
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 20px;
+}
+
+/* Estilos del título principal (h1):
+   centrado, fuente decorativa, tamaño grande
+   y separación inferior */
+h1 {
+  text-align: center;
+  font-family: 'DM Serif Display', serif;
+  font-size: 48px;
+  margin-bottom: 40px;
+}
+
+/* Contenedor general del portafolio:
+   limita el ancho máximo y lo centra horizontalmente */
+.portafolio {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Contenedor de las tarjetas:
+   usa flexbox, permite salto de línea y espacio entre tarjetas */
+.cards-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+}
+
+/* Estilos de cada tarjeta individual:
+   fondo gris oscuro, bordes redondeados,
+   tamaño fijo y efecto hover */
+.card {
+  background-color: #333;
+  border-radius: 12px;
+  overflow: hidden; /* Evita que se salga el contenido */
+  width: 280px;
+  text-align: center;
+  transition: transform 0.3s ease; /* Animación suave */
+}
+
+/* Efecto hover de la tarjeta:
+   se agranda un poco al pasar el mouse */
+.card:hover {
+  transform: scale(1.05);
+}
+
+/* Imagen dentro de la tarjeta:
+   ocupa todo el ancho y ajusta altura automáticamente */
+.card img {
+  width: 100%;
+  height: auto;
+}
+
+/* Títulos dentro de las tarjetas */
+.card h2 {
+  margin: 10px 0;
+  color: #f2f2f2;
+  font-family: 'Inter', sans-serif;
+  font-size: 20px;
+}
+
+/* Texto descriptivo dentro de la tarjeta */
+.card p {
+  padding: 0 10px 15px;
+  font-size: 14px;
+}
+
+/* Contenedor del botón "volver":
+   centra el botón y lo separa hacia abajo */
+.volver-container {
+  text-align: center;
+  margin-top: 40px;
+}
+
+/* Botón "volver":
+   estilo transparente con borde blanco,
+   tipografía clara, bordes redondeados y animación hover */
+.btn-volver {
+  display: inline-block;
+  padding: 12px 24px;
+  background-color: transparent;
+  border: 2px solid #fff;
+  color: #fff;
+  font-family: 'Inter', sans-serif;
+  font-size: 16px;
+  text-decoration: none;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+/* Efecto hover en el botón:
+   invierte los colores (fondo blanco, texto negro) */
+.btn-volver:hover {
+  background-color: #fff;
+  color: #000;
+}
+
+/* Media Queries: ajustes para pantallas pequeñas (celulares) */
+@media screen and (max-width: 767px) {
+  
+  /* Título más pequeño y con padding lateral */
+  h1 {
+    font-size: 32px;
+    margin-bottom: 30px;
+    padding: 0 10px;
+  }
+
+  /* Las tarjetas se apilan en columna y se centran */
+  .cards-container {
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+  }
+
+  /* Tarjetas más anchas en móvil (90% del ancho disponible) */
+  .card {
+    width: 90%; 
+  }
+
+  /* Ajuste de tamaños en texto dentro de las tarjetas */
+  .card h2 {
+    font-size: 18px;
+  }
+
+  .card p {
+    font-size: 13px;
+  }
+
+  /* Botón "volver" más pequeño en móvil */
+  .btn-volver {
+    font-size: 14px;
+    padding: 10px 20px;
+  }
+
+  /* Contenedor del botón con más padding lateral */
+  .volver-container {
+    padding: 0 20px;
+  }
+
+  /* Reduce el padding general del body en móvil */
+  body {
+    padding: 20px 10px;
+  }
+}

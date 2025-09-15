@@ -1,0 +1,153 @@
+/* Reset general: elimina márgenes y rellenos por defecto,
+   y hace que el cálculo de ancho/alto incluya bordes y rellenos */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Ajustes básicos para body y html:
+   ocupan toda la altura de la pantalla y definen la fuente */
+body, html {
+  height: 100%;
+  font-family: 'Courier New', monospace;
+}
+
+/* Sección principal (hero):
+   fondo con imagen que cubre toda la pantalla, texto en blanco
+   y organización de contenido con flexbox */
+.hero {
+  background-image: url(https://lh3.googleusercontent.com/pw/AP1GczPCJI74QUXzMj4CaSCvLkG5ntIPyV9NrnUJLCXeVhqsEFtiL--HqkI-4W6pPRFGZjfVB1XRocgvnkEgJ6M050DhNrKR2xeks_Ij6XR9zZtHbOEFk7ktSEhanXfcJfhN9npe7vD4C6q2xTTDcwwNs4A=w3188-h1784-s-no-gm?authuser=0);
+  background-size: cover; /* La imagen se ajusta para cubrir todo el contenedor */
+  background-position: center center; /* Centrada horizontal y verticalmente */
+  background-repeat: no-repeat; /* La imagen no se repite */
+  height: 100vh;  /* Ocupa toda la altura visible de la pantalla */
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between; /* Distribuye el contenido arriba y abajo */
+  padding: 20px 50px;
+  position: relative;
+}
+
+/* Barra de navegación:
+   elementos alineados en fila con espacio entre ellos,
+   color claro y borde inferior */
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #f8f0d9;
+  font-size: 1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+  padding-bottom: 10px;
+}
+
+/* Estilos de enlaces de navegación */
+.nav-links a {
+  margin-left: 20px;
+  text-decoration: none;
+  color: #f8f0d9;
+  transition: opacity 0.3s; /* Animación suave al pasar el mouse */
+}
+
+/* Efecto hover en los enlaces del menú */
+.nav-links a:hover {
+  opacity: 0.7;
+}
+
+/* Contenedor principal del contenido:
+   texto alineado a la izquierda y espacio inferior */
+.content {
+  text-align: left;
+  margin-top: auto;
+  padding-bottom: 40px;
+  color: #f8f0d9;
+}
+
+/* Título principal dentro del contenido */
+.content h1 {
+  font-size: 3rem;
+  letter-spacing: 10px; /* Espaciado entre letras */
+  font-family: 'Futura', sans-serif;
+}
+
+/* Párrafos del contenido */
+.content p {
+  font-size: 1rem;
+  margin-top: 20px;
+  line-height: 1.6; /* Altura de línea para mejor lectura */
+}
+
+/* Botón de llamada a la acción */
+.button {
+  display: inline-block;
+  margin-top: 30px;
+  background-color: #2b1b14;
+  color: #f8f0d9;
+  padding: 12px 20px;
+  letter-spacing: 2px;
+  text-decoration: none;
+  transition: background-color 0.3s;
+}
+
+/* Efecto hover en el botón */
+.button:hover {
+  background-color: #3e2a22;
+}
+
+/* Media queries: estilos adaptados para pantallas pequeñas (celulares) */
+@media screen and (max-width: 767px) {
+  .hero {
+    padding: 40px 20px;
+    height: 100vh;
+    background-size: cover;
+    background-position: top center; /* Ajusta la imagen al inicio en pantallas pequeñas */
+    background-repeat: no-repeat;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  /* Navegación vertical en lugar de horizontal */
+  nav {
+    flex-direction: column;
+    align-items: flex-start;
+    font-size: 0.9rem;
+  }
+
+  /* Links uno debajo del otro */
+  .nav-links {
+    margin-top: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px; /* Espacio entre enlaces */
+  }
+
+  .nav-links a {
+    margin-left: 0; /* Quita el margen izquierdo en móviles */
+  }
+
+  /* Ajustes al contenido en pantallas pequeñas */
+  .content {
+    text-align: left;
+    padding-bottom: 20px;
+  }
+
+  /* Títulos y textos más pequeños para móvil */
+  .content h1 {
+    font-size: 1.8rem;
+    letter-spacing: 3px;
+  }
+
+  .content p {
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+
+  /* Botón más pequeño en móvil */
+  .button {
+    padding: 10px 16px;
+    font-size: 0.9rem;
+  }
+}

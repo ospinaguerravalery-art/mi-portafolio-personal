@@ -1,0 +1,167 @@
+/* 
+Selector universal: elimina márgenes y rellenos por defecto 
+y hace que el cálculo del tamaño incluya padding y bordes.
+*/
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* 
+Estilo general del documento:
+- El alto de body y html será del 100% de la ventana.
+- Se define la tipografía tipo máquina de escribir.
+*/
+body, html {
+  height: 100%;
+  font-family: 'Courier New', monospace;
+}
+
+/* 
+Contenedor principal del CV:
+- Usa flexbox para dividir la pantalla en dos secciones.
+- Ocupa toda la altura visible (100vh).
+*/
+.resume-container {
+  display: flex;
+  height: 100vh;
+}
+
+/* 
+Sección de la imagen:
+- Ocupa la mitad de la pantalla gracias a flex: 1.
+- Oculta cualquier contenido que sobresalga.
+*/
+.image-side {
+  flex: 1;
+  overflow: hidden;
+}
+
+/* 
+Imagen dentro de la sección izquierda:
+- Se ajusta al 100% del ancho y alto disponible.
+- "object-fit: cover" mantiene proporciones y rellena el espacio.
+*/
+.image-side img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* 
+Sección de texto (lado derecho):
+- Ocupa la otra mitad de la pantalla.
+- Tiene padding interno y color de fondo oscuro.
+- Texto en color claro (#f8eacb).
+- Flexbox para centrar vertical y horizontalmente el contenido.
+*/
+.text-side {
+  flex: 1;
+  padding: 60px 80px;
+  background-color: #3d352e;
+  color: #f8eacb;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: justify;
+}
+
+/* 
+Título principal dentro del texto:
+- Fuente grande (3rem).
+- Espaciado inferior para separar del párrafo.
+- Espaciado entre letras.
+*/
+.text-side h1 {
+  font-size: 3rem;
+  margin-bottom: 30px;
+  letter-spacing: 2px;
+}
+
+/* 
+Texto descriptivo:
+- Tamaño de fuente legible.
+- Espaciado entre líneas para mejorar lectura.
+- Máximo ancho del párrafo: 700px.
+*/
+.text-side p {
+  font-size: 1.1rem;
+  line-height: 1.7;
+  max-width: 700px;
+}
+
+/* 
+Botón para volver:
+- Botón con borde y fondo transparente.
+- Hereda el estilo de la fuente Courier.
+- Transición para efecto suave en hover.
+*/
+.btn-volver {
+  margin-top: 40px;
+  padding: 12px 24px;
+  background-color: transparent;
+  color: #f8eacb;
+  border: 2px solid #f8eacb;
+  text-decoration: none;
+  font-family: 'Courier New', monospace;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+/* 
+Efecto al pasar el mouse sobre el botón:
+- Fondo cambia a claro.
+- Texto pasa a color oscuro.
+*/
+.btn-volver:hover {
+  background-color: #f8eacb;
+  color: #3d352e;
+}
+
+/* 
+Estilos para pantallas pequeñas (responsive):
+- Se apila la estructura (columna).
+- La imagen se reduce a 300px de alto.
+- Ajustes en paddings, fuentes y alineación.
+*/
+@media screen and (max-width: 767px) {
+  .resume-container {
+    flex-direction: column;
+    height: auto;
+  }
+
+  .image-side {
+    height: 300px;
+  }
+
+  .image-side img {
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .text-side {
+    padding: 30px 20px;
+    text-align: left;
+    align-items: flex-start;
+  }
+
+  .text-side h1 {
+    font-size: 2rem;
+    text-align: center;
+    width: 100%;
+  }
+
+  .text-side p {
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+
+  .btn-volver {
+    padding: 10px 20px;
+    font-size: 0.9rem;
+    align-self: center;
+  }
+}
+
